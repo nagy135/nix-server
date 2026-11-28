@@ -17,6 +17,7 @@
     unitConfig.ConditionPathExists = "/var/www/wow/current/api/server.mjs";
     environment = {
       NODE_ENV = "production";
+      WOW_TRUST_LOOPBACK_PROXY = "1";
       WOW_DATABASE_PATH = "/var/lib/wow-api/leaderboard.sqlite";
       HOST = "127.0.0.1";
       PORT = "8787";
@@ -99,6 +100,7 @@
       proxyPass = "http://127.0.0.1:8787";
       proxyWebsockets = true;
       extraConfig = ''
+        proxy_set_header X-Real-IP $remote_addr;
         proxy_read_timeout 75s;
         client_max_body_size 8k;
       '';

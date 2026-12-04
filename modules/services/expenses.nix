@@ -7,9 +7,9 @@
     pname = "expenses";
     version = "2026-12-04";
     src = pkgs.fetchzip {
-      url = "https://codeload.github.com/nagy135/expenses/tar.gz/c375970fcdd73ad9d6dacf4e1d1a87d8650a61f3";
+      url = "https://codeload.github.com/nagy135/expenses/tar.gz/77041a2c117ee1f67fc8701c26cc7868d569f339";
       extension = "tar.gz";
-      hash = "sha256-fsB9EubJ+6lH+q6sBWck4w4xwIUGKbKJwqbjT4/lFv8=";
+      hash = "sha256-ylT8/CnE0AIhiA736Rf+DZaLUTzXzJjgkr9BBd95LJc=";
     };
     nodejs = pkgs.nodejs_24;
     npmDepsHash = "sha256-aDJ/8wZ7ZBovLdk8MX3tWJFOzUClomdHDMn2V1DFSwA=";
@@ -43,6 +43,7 @@ in {
       Group = "expenses";
       StateDirectory = "expenses";
       StateDirectoryMode = "0700";
+      LoadCredential = ["expenses-password:/var/lib/expenses-auth/password"];
       WorkingDirectory = "${app}/lib/expenses";
       ExecStartPre = "${node} ${app}/share/expenses/database.mjs";
       ExecStart = "${node} ${app}/lib/expenses/server/index.mjs";
@@ -62,8 +63,7 @@ in {
     locations."/" = {
       proxyPass = "http://127.0.0.1:${port}";
       extraConfig = ''
-        auth_basic "Expenses";
-        auth_basic_user_file /var/lib/expenses-auth/htpasswd;
+        proxy_set_header X-Expenses-Client $remote_addr;
         proxy_set_header Authorization "";
         proxy_hide_header Cache-Control;
         add_header Cache-Control "private, no-store" always;

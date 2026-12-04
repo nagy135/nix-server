@@ -7,9 +7,9 @@
     pname = "expenses";
     version = "2026-12-04";
     src = pkgs.fetchzip {
-      url = "https://codeload.github.com/nagy135/expenses/tar.gz/a7df48c67db02928879d6edcfa44cd8a68fdabaf";
+      url = "https://codeload.github.com/nagy135/expenses/tar.gz/b43865f67de13043fe25537c180e8695148d6a44";
       extension = "tar.gz";
-      hash = "sha256-R35+AF3qMm780OyDqWVhqOS2Xr3jVjQd8vdqlRigKP0=";
+      hash = "sha256-CUiVJLJiXj5Mjl5z1aZu6pqmsSkXW2N1H9gxi0gO2fA=";
     };
     nodejs = pkgs.nodejs_24;
     npmDepsHash = "sha256-aDJ/8wZ7ZBovLdk8MX3tWJFOzUClomdHDMn2V1DFSwA=";

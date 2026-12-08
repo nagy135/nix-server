@@ -9,9 +9,9 @@
     pname = "secret-share";
     version = "2026-12-08";
     src = pkgs.fetchzip {
-      url = "https://codeload.github.com/nagy135/secret-share/tar.gz/98e92018bdf69148dbfd0f1e0bcd22211d0a3f58";
+      url = "https://codeload.github.com/nagy135/secret-share/tar.gz/fb2e0e84e81ebc8c1a48a7c72f62ef0ad8a7cc4f";
       extension = "tar.gz";
-      hash = "sha256-4TxxiXTqCJqhAr0vuFLdo467viPjLCA8+CXXqHexioI=";
+      hash = "sha256-4GrpLrN7RekFcBPU1brPPKEZcwpy3j/0acWES/fbZ+s=";
     };
     dontBuild = true;
     installPhase = ''

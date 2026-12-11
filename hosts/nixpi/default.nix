@@ -81,7 +81,7 @@ in {
 
   boot.initrd.systemd.tpm2.enable = false;
 
-  services.infiniter.systemStatus.enable = true;
+  services.infiniter.systemStatus.enable = false;
 
   services.infiniter.htmlSharing = {
     enable = true;
@@ -95,7 +95,6 @@ in {
       "bread"
       "fit"
       "fit-api"
-      "pi-status"
       "speech"
       "conversation"
       "relay"

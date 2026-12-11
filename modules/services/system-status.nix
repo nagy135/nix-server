@@ -5,7 +5,8 @@
   ...
 }: let
   cfg = config.services.infiniter.systemStatus;
-  domain = "pi-status.infiniter.tech";
+  record = "pi-status";
+  domain = "${record}.infiniter.tech";
   adminPasswordFile = "/var/lib/grafana/admin-password";
   secretKeyFile = "/var/lib/grafana/secret-key";
   nodeExporterPort = config.services.prometheus.exporters.node.port;
@@ -239,10 +240,17 @@
       }
     ];
   });
-in {
-  options.services.infiniter.systemStatus.enable = lib.mkEnableOption "system status dashboard";
+  virtualHost = {
+    enableACME = true;
+    forceSSL = true;
 
-  config = lib.mkIf cfg.enable {
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:3000";
+      proxyWebsockets = true;
+    };
+  };
+
+  enabledConfig = {
     services.prometheus = {
       enable = true;
       listenAddress = "127.0.0.1";
@@ -313,15 +321,8 @@ in {
       };
     };
 
-    services.nginx.virtualHosts.${domain} = {
-      enableACME = true;
-      forceSSL = true;
-
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:3000";
-        proxyWebsockets = true;
-      };
-    };
+    services.nginx.virtualHosts.${domain} = virtualHost;
+    services.infiniter.websupportDDNS.records = [record];
 
     systemd.services.grafana-admin-password = {
       description = "Generate the Grafana administrator password";
@@ -343,4 +344,13 @@ in {
       '';
     };
   };
+in {
+  options.services.infiniter.systemStatus.enable = lib.mkEnableOption "system status dashboard";
+
+  config = lib.mkMerge [
+    (lib.mkIf cfg.enable enabledConfig)
+    (lib.mkIf (!cfg.enable) {
+      services.infiniter.fleet.disabledVirtualHosts.${domain} = virtualHost;
+    })
+  ];
 }

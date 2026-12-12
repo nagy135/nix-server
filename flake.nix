@@ -59,7 +59,11 @@
         specialArgs = {
           inherit hermesDomain nvf;
           inherit (toolPkgs) t3code;
-          inherit (codexPkgs) codex;
+          # Use the official ARM64 release while nixpkgs lags on nixpi.
+          codex =
+            if hostName == "nixpi"
+            then codexPkgs.callPackage ./pkgs/codex-bin.nix {}
+            else codexPkgs.codex;
           # Keep the official release current when the nixpkgs manifest lags.
           claude-code = claudePkgs.claude-code.override {
             manifest = nixpkgs.lib.importJSON ./pkgs/claude-code-manifest.zst.json;
